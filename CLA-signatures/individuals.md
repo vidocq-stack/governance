@@ -17,7 +17,7 @@ have read and agree to the
 | Sébastien Blanc | @sebastienblanc | 2026-09-23 |
 | Pierre Cesmat | @pedroelmoucho | 2026-10-09 |
 | Clement de Tastes | @CodeSimcoe | 2026-10-16 |
-
+| Andy Bailey | @andy.bailey | 2026-11-01 |
 ---
 
 *To add your signature, open a pull request that appends a row to the
