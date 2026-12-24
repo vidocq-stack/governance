@@ -275,7 +275,10 @@ summary in each repository's own `AGENTS.md`. In short:
 ## Working with an AI assistant
 
 The `AGENTS.md` files are read by coding agents (Codex, Claude Code, ...): opened at the root of
-the workspace, they follow the same rules as you. If an AI assistant helped you write a commit,
+the workspace, they follow the same rules as you. Before it records a bug, opens an issue or
+runs a robustness, security or performance test, point it to
+[`TESTING-AND-REPORTING.md`](./TESTING-AND-REPORTING.md), which has a section for AI assistants.
+If an AI assistant helped you write a commit,
 say so with a trailer naming the tool, for example:
 
 ```text
@@ -289,12 +292,19 @@ the provenance of the code, not a co-authorship.
 
 ## Bugs and benchmarks
 
-- Every reproducible bug is tracked in the `BUG.md` file at the root of the repository concerned:
-  short id, date, symptom, minimal reproduction, suspected cause, status. If your pull request
-  fixes a bug, update its entry.
-- Every performance figure goes into the `BENCH.md` file of the repository: date, hardware and
-  JVM, exact command, raw results, difference with the previous run. No performance figure in a
-  commit message or a pull request without its `BENCH.md` entry.
+- Every reproducible bug is tracked in a `BUG.md` file: in the monorepo, the one of the
+  component's folder; outside it, the one at the root of the repository. An entry has an id
+  `BUG-<yyyymmdd>-<nn>`, unique across the monorepo and the repositories around it, a date, the
+  symptom, a minimal reproduction, the suspected cause and a status. If your pull request fixes a
+  bug, update its entry.
+- Every performance figure goes into the `BENCH.md` file of the component or the repository: date,
+  hardware and JVM, exact command, raw results, difference with the previous run. No performance
+  figure in a commit message or a pull request without its `BENCH.md` entry.
+- A vulnerability is never reported in public: see [`SECURITY.md`](./SECURITY.md).
+
+[`TESTING-AND-REPORTING.md`](./TESTING-AND-REPORTING.md) gives the format of an entry, how to pick
+an id, when to open an issue and how to fill it, and how to run the fuzz, chaos, soak, security
+and performance tests and handle what they find.
 
 ---
 

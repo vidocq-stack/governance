@@ -300,6 +300,7 @@ repository uses it anymore.
 | [`.forgejo/keys/`](./.forgejo/keys/) | GPG public keys, read by the GPG check; `vidocq-ci-bot.asc` is the key of the CI bot (see the [README](./.forgejo/keys/README.md) there) |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Contributor guide |
 | [`MAINTAINERS.md`](./MAINTAINERS.md) | Maintainer guide |
+| [`TESTING-AND-REPORTING.md`](./TESTING-AND-REPORTING.md) | Robustness, security and performance tests; `BUG.md` entries, issues and private reports, for contributors and their AI assistants |
 
 ---
 
