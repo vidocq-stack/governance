@@ -75,7 +75,7 @@ git grep -h -o -E 'BUG-20261224-[0-9]+' origin/main -- '*BUG.md' | sort -u
 the status and the cause. Never delete an investigation line: the entry is the record of what was learnt.
 
 **Fix:** a failing test first, the fix after (red, green, refactor). The test reproduces the bug without the
-module that found it when the cause lies upstream; a change under `vauban/` goes in its own pull request.
+project that found it when the cause lies upstream; a change under `vauban/` goes in its own pull request.
 
 ---
 
@@ -103,15 +103,15 @@ soak; never a vulnerability) and **Feature**.
 The network-facing parsers are fuzzed with [Jazzer](https://github.com/CodeIntelligenceTesting/jazzer), a
 coverage-guided fuzzer, and with nothing else.
 
-- **Where:** one non-published `<brick>-fuzz` module per brick (`chappe-fuzz`, `champollion-fuzz`, `foy-fuzz`,
-  `mansart-fuzz`, `cervantes-fuzz`, ...). Jazzer is a test dependency of that module alone; the module has no
+- **Where:** one non-published `<brick>-fuzz` project per brick (`chappe-fuzz`, `champollion-fuzz`, `foy-fuzz`,
+  `mansart-fuzz`, `cervantes-fuzz`, ...). Jazzer is a test dependency of that project alone; the project has no
   `module-info.java`, as Jazzer cannot run on the module path, so a target sits in the package of the class it
   fuzzes. The "Fuzz testing" section of each brick's internals page lists its targets.
 - **A target** is one `@FuzzTest` per entry point. It accepts the documented refusal of the parser (its own
   exception, a limit) and fails on anything else: an undeclared exception, `StackOverflowError`,
   `OutOfMemoryError`, a timeout, a broken invariant. "It did not crash" is a weak oracle: compare two ways of
   reading the same input, decode what was encoded, check an accepted value against its source.
-- **Seeds** sit in `src/test/resources/<package>/<Class>Inputs/<method>/`, and the target is a line of the module's
+- **Seeds** sit in `src/test/resources/<package>/<Class>Inputs/<method>/`, and the target is a line of the project's
   `targets.txt`.
 - **Review the targets.** The first targets of several bricks passed while proving little (limits out of reach,
   elements never generated, a check that could not fail). Each new set of targets gets a review that asks
@@ -135,7 +135,7 @@ and their result, nothing else; the inputs stay on that runner.
    commit, an issue, a pull request, a chat or a CI log.
 2. If a client could trigger it over the network, it is a vulnerability: report it privately
    ([`SECURITY.md`](./SECURITY.md)) and wait for the maintainers before anything public.
-3. Otherwise, or once the maintainers agree: a red test in the module that owns the code, then the fix, in a
+3. Otherwise, or once the maintainers agree: a red test in the project that owns the code, then the fix, in a
    pull request separate from the harness; a `BUG.md` entry worded as an ordinary bug. The crashing input
    becomes a seed in that same pull request, never before.
 
