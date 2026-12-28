@@ -43,12 +43,16 @@ deliberately separate from the GPG key used to sign released Maven
 artifacts (`secrets.GPG_PRIVATE_KEY`), so that compromising one key
 cannot be used to forge the other kind of signature.
 
-- Key ID: `38A7110A14A77BFA`
-- Fingerprint: `AE2D 71FA 4AFE 47EB A8D9  FC5C 38A7 110A 14A7 7BFA`
+- Key ID: `E9FFEBC339196339`
+- Fingerprint: `E987 8202 ED5D ED2A 9385  A9B6 E9FF EBC3 3919 6339`
 - UID: `Vidocq CI Bot (git commit signing) <ci@vidocq.io>`
-- Expires: **2028-08-27** — rotate this key (and the `CI_BOT_GPG_*` org
+- Expires: **2028-12-27** — rotate this key (and the `CI_BOT_GPG_*` org
   secrets, and the copy registered on the `vidocq-ci-bot` account below)
   before that date, or every commit-signing job starts failing verification.
+
+The former key, `38A7110A14A77BFA`, was stolen with the organization's secrets on
+2026-12-24 and removed from this directory on 2026-12-29. A signature it makes
+after the theft proves nothing: never register it again.
 
 ### Account registration (required, not optional)
 
