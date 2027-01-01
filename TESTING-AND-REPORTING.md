@@ -172,6 +172,8 @@ when a client can trigger it.
 
 - **Before you push code**, run the SonarQube analysis of your branch and fix every new issue: the commands are in
   the "Code quality" section of the workspace `AGENTS.md`. A personal token is needed (*My Account → Security*).
+  Without access to the server (its accounts are reserved to the `Owners` and `devs` teams), skip it, run the
+  Error Prone compile of the same section instead, and say in the pull request that the analysis was not run.
 - A line of the SonarQube comment that starts with ⚠️ names a scan that gave no result: the gate then proves less
   than it says. Re-run the job.
 - A finding you believe is a false positive is marked by a maintainer, never by the author of the pull request.
@@ -204,7 +206,8 @@ the absolute figures in `BENCH.md`.
   - a possible vulnerability is told to your human, who reports it privately: an agent never opens a public
     issue for it and never sends the report itself;
   - pick a `BUG.md` id with the command above, never by guessing;
-  - run the SonarQube analysis before each push of code;
+  - run the SonarQube analysis before each push of code, or say in the pull request that it was not run for want
+    of access;
   - an agent opens pull requests; a human merges them.
 - Say what you did not verify. A claim about a behaviour (an IDE, a JVM, a runner) carries the version and the
   date it was observed.

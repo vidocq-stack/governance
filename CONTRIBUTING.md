@@ -40,8 +40,8 @@ Maintainers work directly in the Vidocq repositories and follow [`MAINTAINERS.md
 4. A maintainer reviews your pull request and merges it.
 
 The examples below use the same fictional contributor as the README: **Jane Doe**, Codefloe
-username **`janedoe`**, email **`jane.doe@example.com`**, contributing to the `chappe`
-repository.
+username **`janedoe`**, email **`jane.doe@example.com`**, contributing to the
+monorepo, `vidocq`: every component lives there, Chappe included.
 
 ---
 
@@ -78,30 +78,31 @@ to your fork, through a second remote.
 
 ### 1. Fork the repository and add your fork as a remote
 
-On Codefloe, open the repository (for example [Vidocq/chappe](https://codefloe.com/Vidocq/chappe)),
+On Codefloe, open the repository (most often the monorepo,
+[Vidocq/vidocq](https://codefloe.com/Vidocq/vidocq)),
 click **Fork**, then **Fork repository**. Then, once per repository:
 
 ```bash
-cd vidocq-workspace/chappe/main
-git remote add fork git@codefloe.com:janedoe/chappe.git
+cd vidocq-workspace/vidocq/main
+git remote add fork git@codefloe.com:janedoe/vidocq.git
 git remote -v
 ```
 
 ```text
-fork    git@codefloe.com:janedoe/chappe.git (fetch)
-fork    git@codefloe.com:janedoe/chappe.git (push)
-origin  git@codefloe.com:Vidocq/chappe.git (fetch)
-origin  git@codefloe.com:Vidocq/chappe.git (push)
+fork    git@codefloe.com:janedoe/vidocq.git (fetch)
+fork    git@codefloe.com:janedoe/vidocq.git (push)
+origin  git@codefloe.com:Vidocq/vidocq.git (fetch)
+origin  git@codefloe.com:Vidocq/vidocq.git (push)
 ```
 
 ### 2. Create a branch from the latest `main`
 
 Start from the latest `main` of the Vidocq repository, in a worktree: the workspace convention is
-a sibling directory named after the branch, so `chappe/main/` stays on `main`.
+a sibling directory named after the branch, so `vidocq/main/` stays on `main`.
 
 ```bash
 git fetch origin
-BRANCH=fix/42-header-without-colon BASE=origin/main mani run wt-add -p chappe
+BRANCH=fix/42-header-without-colon BASE=origin/main mani run wt-add -p vidocq
 cd ../fix/42-header-without-colon
 ```
 
@@ -115,13 +116,15 @@ Name the branch `<type>/<issue>-<short-description>`, with a type from
 ### 3. Write the test first, then the code
 
 Vidocq is developed test first: write a test that fails, make it pass, then clean up. Before
-you push, build the repository from scratch:
+you push, build the project you changed from scratch, with what it needs (here Chappe's core; the
+paths of the components are in `components.json`):
 
 ```bash
-./mvnw -ntp clean install
+./mvnw -ntp -pl vidocq-components/vidocq-components-transport/chappe/chappe-core -am clean verify
 ```
 
-Always `clean install`: a stale `target/` directory can hide a failure or invent one.
+Always with `clean`: a stale `target/` directory can hide a failure or invent one. Without `-pl`,
+`./mvnw` builds the whole monorepo. In a repository outside it, run `./mvnw -ntp clean install`.
 
 ### 4. Commit
 
@@ -143,9 +146,11 @@ git log --show-signature -1
 git push -u fork fix/42-header-without-colon
 ```
 
-On the page of your fork (`https://codefloe.com/janedoe/chappe`), click **New pull request** and
-check that it goes **into** `Vidocq/chappe`, branch `main`, **from** `janedoe/chappe`, branch
-`fix/42-header-without-colon`. In the description, say what the change does, why, and which
+On the page of your fork (`https://codefloe.com/janedoe/vidocq`), click **New pull request** and
+check that it goes **into** `Vidocq/vidocq`, branch `main`, **from** `janedoe/vidocq`, branch
+`fix/42-header-without-colon`. In the monorepo, the title starts with the tag of each component you
+touch (listed in `components.json`): `[CHAPPE] fix(http): reject a header line without a colon (#42)`.
+In the description, say what the change does, why, and which
 issue it closes (`Closes #42`).
 
 ### 6. What the checks do
@@ -153,7 +158,7 @@ issue it closes (`Closes #42`).
 | Check | What it verifies |
 |---|---|
 | `pr-validate / governance-checks` | your CLA signature, the GPG signature and the `Signed-off-by:` line of every commit |
-| `pr-validate / pr-validate` | the build and the tests of the repository, then the build and the tests of every Vidocq repository that depends on it, against your version (one parallel job per repository) |
+| `pr-validate / pr-validate` | in the monorepo, the build and the tests of the projects you changed and of every project that depends on them; no TCK runs on a pull request |
 
 The checks start once a maintainer has approved them: Codefloe does not run the workflows of a
 pull request from a fork until a maintainer of the repository approves them, for one commit or
@@ -161,7 +166,7 @@ for all your pull requests in that repository. Until then, the checks show as wa
 
 A pull request that changes only documentation (`*.md`, `*.adoc`, `docs/`) skips the build. One
 that changes only tests (`src/test/`) or CI configuration (`.forgejo/`) builds and tests the
-repository, but does not rebuild the repositories that depend on it. Pull requests from forks receive no CI secrets: the Slack notification and the SonarQube
+changed projects, but does not rebuild those that depend on them. Pull requests from forks receive no CI secrets: the Slack notification and the SonarQube
 analysis are skipped, which is expected. A few repositories use slightly different check names;
 the pull request page lists the ones that apply.
 
@@ -220,8 +225,8 @@ avoid it, install the workspace hooks (`mani run -a install-hooks`), or always c
 `git commit -s`.
 
 **`pr-validate` fails.** Open the logs from the pull request page. Reproduce the build locally
-with `./mvnw -ntp clean install`. If a downstream repository fails, your change breaks one of
-its users: build that repository locally against yours (see the
+with `-pl <project path> -am clean verify`. If a project you did not touch fails, your change breaks
+one of its users: build that project the same way, from your branch (see the
 [workspace guide](https://codefloe.com/Vidocq/vidocq-workspace/src/branch/main/docs/getting-started.md)).
 
 ---
@@ -417,8 +422,8 @@ To open the pull request of [step 5](#5-push-to-your-fork-and-open-the-pull-requ
 terminal:
 
 ```bash
-tea pr create --repo Vidocq/chappe --head janedoe:fix/42-header-without-colon --base main \
-  --title "fix(http): reject a header line without a colon (#42)"
+tea pr create --repo Vidocq/vidocq --head janedoe:fix/42-header-without-colon --base main \
+  --title "[CHAPPE] fix(http): reject a header line without a colon (#42)"
 ```
 
 ---

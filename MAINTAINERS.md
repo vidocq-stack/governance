@@ -48,7 +48,7 @@ key is already in [`.forgejo/keys/`](./.forgejo/keys/).
 | | As a contributor | As a maintainer |
 |---|---|---|
 | You push to | your fork (remote `fork`) | the Vidocq repository (remote `origin`) |
-| A pull request goes from | `janedoe/chappe` to `Vidocq/chappe` | a branch of `Vidocq/chappe` to its `main` |
+| A pull request goes from | `janedoe/vidocq` to `Vidocq/vidocq` | a branch of `Vidocq/vidocq` to its `main` |
 | Your pull request is merged by | another maintainer | you, with the `/merge` command |
 | You also | | review the pull requests of others, including those from forks and the CLA signatures |
 
@@ -70,8 +70,8 @@ can delete your `fork` remotes and your forks.
    `vidocq-docs`):
 
    ```bash
-   BRANCH=feat/123-short-description BASE=origin/main mani run wt-add -p vauban
-   cd vauban/feat/123-short-description
+   BRANCH=feat/123-short-description BASE=origin/main mani run wt-add -p vidocq
+   cd vidocq/feat/123-short-description
    ```
 
 3. **Work test first**, and prove it before you push: `./mvnw -ntp clean install`, plus the TCK
@@ -165,8 +165,8 @@ so you can push to the branch of the fork. Your own signature then replaces the 
 the author and the `Signed-off-by:` line stay theirs.
 
 ```bash
-cd chappe/main
-git remote add janedoe git@codefloe.com:janedoe/chappe.git
+cd vidocq/main
+git remote add janedoe git@codefloe.com:janedoe/vidocq.git
 git fetch janedoe
 git switch -c pr-42 janedoe/fix/42-header-without-colon
 git rebase --gpg-sign origin/main

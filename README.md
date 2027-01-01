@@ -26,7 +26,7 @@ a **maintainer**. It is their decision; there is no automatic threshold (see
 | | Contributor | Maintainer |
 |---|---|---|
 | Who | Anyone who signed the CLA | A contributor invited by the maintainers |
-| You push to | your fork on Codefloe (`janedoe/chappe`) | branches of the Vidocq repositories (`Vidocq/chappe`) |
+| You push to | your fork on Codefloe (`janedoe/vidocq`) | branches of the Vidocq repositories (`Vidocq/vidocq`) |
 | Your pull request is merged by | a maintainer | you, with the `/merge` command |
 | What you follow | the [one-time setup](#one-time-setup) below, then [`CONTRIBUTING.md`](./CONTRIBUTING.md) | [`MAINTAINERS.md`](./MAINTAINERS.md) |
 
